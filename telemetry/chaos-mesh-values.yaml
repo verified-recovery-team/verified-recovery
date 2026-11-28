@@ -1,0 +1,6 @@
+chaosDaemon:
+  runtime: docker
+  socketPath: /var/run/docker.sock
+
+dashboard:
+  securityMode: false
