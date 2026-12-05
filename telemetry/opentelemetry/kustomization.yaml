@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - collector-deployment.yaml
+  - collector-servicemonitor.yaml
+
+configMapGenerator:
+  - name: opentelemetry-collector-config
+    namespace: monitoring
+    files:
+      - config.yaml=collector-config.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
