@@ -8,3 +8,14 @@ data/
 *.db
 
 .pytest_cache/
+
+# VR-PIE intermediate dataset outputs
+ai/data_collection/processed/
+ai/data_collection/processed_v2/
+ai/data_collection/processed_v3/
+ai/data_collection/processed_v4/
+ai/data_collection/processed_v4_application/
+ai/data_collection/processed_v5/
+ai/data_collection/processed_v6/
+ai/data_collection/processed_v7/
+ai/data_collection/raw/*.collector.log

@@ -1,0 +1,30 @@
+{
+  "experiment_id": "sf-healthy-pilot-20261212T175906Z",
+  "scenario": "Service failure",
+  "phase": "normal_operation_pilot",
+  "service": "cartservice",
+  "namespace": "default",
+  "workload": {
+    "target": "frontend:80",
+    "virtual_users": 10,
+    "spawn_rate_users_per_second": 1
+  },
+  "sampling_interval_seconds": 30,
+  "input_window_seconds": 300,
+  "prediction_horizon_seconds": 60,
+  "prometheus_url": "http://127.0.0.1:9090",
+  "started_at_utc": "2026-12-12T17:59:06Z",
+  "planned_duration_seconds": 1800,
+  "planned_samples_including_start_and_end": 61,
+  "promql": {
+    "kube_state_metrics_up": "min(up{job=\"kube-state-metrics\"}) or vector(0)",
+    "cadvisor_up": "min(up{job=\"kubelet\", metrics_path=\"/metrics/cadvisor\"}) or vector(0)",
+    "ready_pod_count": "sum(kube_pod_status_ready{namespace=\"default\", pod=~\"cartservice-.*\", condition=\"true\"}) or vector(0)",
+    "ready_endpoint_count": "sum(kube_endpointslice_endpoints{namespace=\"default\", targetref_kind=\"Pod\", targetref_name=~\"cartservice-.*\", ready=\"true\", terminating=\"false\"}) or vector(0)",
+    "container_restarts_last_5m": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"default\", pod=~\"cartservice-.*\", container=\"server\"}[5m])) or vector(0)",
+    "cpu_cores": "sum(node_namespace_pod_container:container_cpu_usage_seconds_total:sum_rate5m{namespace=\"default\", pod=~\"cartservice-.*\", container=\"pod\"}) or vector(0)",
+    "memory_bytes": "sum(node_namespace_pod_container:container_memory_working_set_bytes{namespace=\"default\", pod=~\"cartservice-.*\", container=\"pod\"}) or vector(0)"
+  },
+  "ground_truth_labels_added": false,
+  "note": "Raw observations only. Do not treat this pilot as the complete training dataset."
+}
