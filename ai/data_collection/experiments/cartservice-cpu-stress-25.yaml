@@ -12,7 +12,7 @@ spec:
       app: cartservice
   containerNames:
     - server
-  duration: "120s"
+  duration: "180s"
   stressors:
     cpu:
       workers: 1

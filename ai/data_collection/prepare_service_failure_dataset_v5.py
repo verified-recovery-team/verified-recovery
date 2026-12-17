@@ -16,8 +16,8 @@ FEATURE_NAMES = list(v3.FEATURE_NAMES) + [
 ]
 
 THRESHOLDS_MS = {
-    "cartservice_additem_p95_ms": 7.467,
-    "cartservice_getcart_p95_ms": 5.625,
+    "cartservice_additem_p95_ms": 7.480,
+    "cartservice_getcart_p95_ms": 5.066,
 }
 
 # Use the original v3 availability and windowing logic with eight features.

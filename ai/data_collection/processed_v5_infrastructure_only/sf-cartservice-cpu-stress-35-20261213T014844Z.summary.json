@@ -4,12 +4,12 @@
   "raw_metadata": "ai/data_collection/enriched_application_v1/sf-cartservice-cpu-stress-35-20261213T014844Z.eight_feature.metadata.json",
   "events_csv": "ai/data_collection/raw/sf-cartservice-cpu-stress-35-20261213T014844Z.events.csv",
   "input_feature_names": [
+    "ready_pod_count",
+    "ready_endpoint_count",
     "container_restarts_last_5m",
     "cpu_cores",
-    "cpu_throttling_percentage",
     "memory_bytes",
-    "ready_endpoint_count",
-    "ready_pod_count"
+    "cpu_throttling_percentage"
   ],
   "sampling_interval_seconds": 30,
   "input_window_seconds": 300,
@@ -29,7 +29,7 @@
   "label_scope": "Kubernetes service availability based on Ready pod and ready EndpointSlice counts; not end-to-end cart-operation success.",
   "ambiguous_rows_retained": true,
   "raw_files_modified": false,
-  "note": "Six infrastructure input features only. Application latency remains in the target-label evidence but is not part of input_features. Use only input_features when constructing model tensors.",
+  "note": "Overlapping windows from the same experiment must remain in the same train/validation/test split. Do not treat these samples as statistically independent. STATE_PERSISTENCE_ONLY samples are not clean failure-onset forecasting examples. EXCLUDE_INTERVENTION_IN_PREDICTION_HORIZON samples must not be used for spontaneous health forecasting.",
   "performance_target": {
     "field": "target_service_performance_degradation",
     "labels": [

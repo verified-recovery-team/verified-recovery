@@ -1,0 +1,55 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: StressChaos
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"chaos-mesh.org/v1alpha1","kind":"StressChaos","metadata":{"annotations":{},"name":"cartservice-cpu-stress-25","namespace":"chaos-mesh"},"spec":{"containerNames":["server"],"duration":"180s","mode":"one","selector":{"labelSelectors":{"app":"cartservice"},"namespaces":["default"]},"stressors":{"cpu":{"load":25,"workers":1}}}}
+  creationTimestamp: "2026-12-16T21:21:19Z"
+  finalizers:
+  - chaos-mesh/records
+  generation: 5
+  name: cartservice-cpu-stress-25
+  namespace: chaos-mesh
+  resourceVersion: "342154"
+  uid: 3816a65b-2cd2-4c0a-be15-fd98596c017a
+spec:
+  containerNames:
+  - server
+  duration: 180s
+  mode: one
+  selector:
+    labelSelectors:
+      app: cartservice
+    namespaces:
+    - default
+  stressors:
+    cpu:
+      load: 25
+      workers: 1
+status:
+  conditions:
+  - status: "True"
+    type: Selected
+  - status: "True"
+    type: AllInjected
+  - status: "False"
+    type: AllRecovered
+  - status: "False"
+    type: Paused
+  experiment:
+    containerRecords:
+    - events:
+      - operation: Apply
+        timestamp: "2026-12-16T21:21:19Z"
+        type: Succeeded
+      id: default/cartservice-696756cf85-khsd7/server
+      injectedCount: 1
+      phase: Injected
+      recoveredCount: 0
+      selectorKey: .
+    desiredPhase: Run
+  instances:
+    default/cartservice-696756cf85-khsd7/server:
+      memoryStartTime: "1970-01-01T00:00:00Z"
+      startTime: "2026-12-16T21:21:19Z"
+      uid: "23525"

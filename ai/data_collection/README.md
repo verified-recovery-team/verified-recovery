@@ -83,47 +83,84 @@ An intervention inside the prediction horizon produces an
 
 ### Provisional latency thresholds
 
-Thresholds were calibrated as twice the nearest-rank 90th percentile
-of one 61-observation healthy baseline:
+Thresholds were calibrated as twice the pooled nearest-rank 90th
+percentile across three independent 61-observation healthy baselines
+(183 observations total):
 
-| Operation | Threshold |
-|---|---:|
-| AddItem p95 | 7.467 ms |
-| GetCart p95 | 5.625 ms |
+| Operation | Pooled p90 | Threshold |
+|---|---:|---:|
+| AddItem p95 | 3.740 ms | 7.480 ms |
+| GetCart p95 | 2.533 ms | 5.066 ms |
 
-These thresholds are experimental and require validation against
-additional independent healthy baselines.
+Across the three healthy baselines, AddItem exceeded its threshold in
+5/183 observations, all as isolated breaches. GetCart had 0/183
+breaches. Neither operation had consecutive breach pairs.
+
+The two-consecutive-future-observation persistence rule produced no
+consecutive false-positive breaches in these tested healthy runs.
+Thresholds remain provisional because calibration currently covers
+only three baselines under one workload configuration.
 
 ## Current experimental snapshot
 
-Seven experiments have been processed:
+Ten experiments have been processed:
 
-- One healthy baseline.
-- One 20% CPU stress experiment.
-- One 25% CPU stress experiment.
+- One healthy baseline pilot.
+- Two 20% CPU stress experiments.
+- Two 25% CPU stress experiments.
 - Two 30% CPU stress experiments.
-- Two 35% CPU stress experiments.
+- Three 35% CPU stress experiments.
 
-Each dataset variant contains 151 windows.
+Each recalibrated dataset variant contains 208 windows.
 
-Performance labels across the current snapshot:
+Performance labels:
 
 | Label | Windows |
 |---|---:|
-| NOT_DEGRADED | 113 |
-| DEGRADED | 14 |
-| AMBIGUOUS | 24 |
+| NOT_DEGRADED | 154 |
+| DEGRADED | 18 |
+| AMBIGUOUS | 36 |
 
-Three positive windows have no application-latency threshold breach
-anywhere in the input window. These occurred while CPU stress was
-already active; they are not examples of predicting fault injection
-before it occurs.
+Availability labels:
+
+| Label | Windows |
+|---|---:|
+| AVAILABLE | 172 |
+| UNAVAILABLE | 0 |
+| AMBIGUOUS | 36 |
+
+The 18 DEGRADED windows have the following forecast-status breakdown:
+
+| Forecast status | Windows |
+|---|---:|
+| DEGRADATION_NOT_YET_VISIBLE_IN_INPUT | 4 |
+| DEGRADATION_VISIBLE_AT_INPUT_ENDPOINT | 12 |
+| PRIOR_ISOLATED_BREACH_IN_INPUT | 2 |
+
+Four genuine early-warning windows have been identified across four
+independent CPU stress experiments.
+
+Threshold calibration used three independent healthy baselines
+(183 observations). The two additional healthy baselines are
+calibration data and are not included in the 208-window experiment
+dataset.
+
+The application variant contains eight input features. The
+infrastructure-only variant contains six. Both variants have matching
+targets, timestamps, and target evidence.
+
+Four positive windows have no application-latency threshold breach
+anywhere in the input window. These occurred across four independent
+experiments while CPU stress was already active; they are not examples
+of predicting fault injection before it occurs.
 
 ## Important limitations
 
 - The windows overlap and are not statistically independent.
 - Experiments from the same run must remain in the same data split.
-- There is only one long healthy baseline experiment.
+- Three independent 30-minute healthy baselines (183 observations)
+  were collected for calibration. Only one is included in the 208-window
+  experiment dataset; the other two are calibration-only data.
 - The current positive examples are few and come from controlled CPU
   stress experiments.
 - The performance thresholds are provisional.
@@ -141,8 +178,8 @@ diversity and validation.
 The final v5 application and infrastructure-only dataset variants
 are stored separately:
 
-- `processed_v5_application/`
-- `processed_v5_infrastructure_only/`
+- `processed_v5_application_recalibrated_20261216T235936Z/`
+- `processed_v5_infrastructure_only_recalibrated_20261216T235936Z/`
 
 Raw experiment CSVs, metadata, event logs, and relevant Chaos Mesh
 configuration snapshots are retained under `raw/`.

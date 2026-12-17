@@ -1,0 +1,62 @@
+{
+  "experiment_id": "sf-healthy-pilot-20261212T175906Z",
+  "raw_csv": "ai/data_collection/enriched_application_v1/sf-healthy-pilot-20261212T175906Z.eight_feature.csv",
+  "raw_metadata": "ai/data_collection/enriched_application_v1/sf-healthy-pilot-20261212T175906Z.eight_feature.metadata.json",
+  "events_csv": null,
+  "input_feature_names": [
+    "ready_pod_count",
+    "ready_endpoint_count",
+    "container_restarts_last_5m",
+    "cpu_cores",
+    "memory_bytes",
+    "cpu_throttling_percentage",
+    "cartservice_additem_p95_ms",
+    "cartservice_getcart_p95_ms"
+  ],
+  "sampling_interval_seconds": 30,
+  "input_window_seconds": 300,
+  "observations_per_input_window": 11,
+  "prediction_horizon_seconds": 60,
+  "prediction_horizon_steps": 2,
+  "total_windows": 49,
+  "label_counts": {
+    "AVAILABLE": 49
+  },
+  "prediction_eligibility_counts": {
+    "STATE_PERSISTENCE_ONLY_INPUT_ALREADY_AVAILABLE": 49
+  },
+  "label_scope": "Kubernetes service availability based on Ready pod and ready EndpointSlice counts; not end-to-end cart-operation success.",
+  "ambiguous_rows_retained": true,
+  "raw_files_modified": false,
+  "note": "Overlapping windows from the same experiment must remain in the same train/validation/test split. Do not treat these samples as statistically independent. STATE_PERSISTENCE_ONLY samples are not clean failure-onset forecasting examples. EXCLUDE_INTERVENTION_IN_PREDICTION_HORIZON samples must not be used for spontaneous health forecasting.",
+  "performance_target": {
+    "field": "target_service_performance_degradation",
+    "labels": [
+      "DEGRADED",
+      "NOT_DEGRADED",
+      "AMBIGUOUS"
+    ],
+    "thresholds_ms": {
+      "cartservice_additem_p95_ms": 7.48,
+      "cartservice_getcart_p95_ms": 5.066
+    },
+    "future_observations_required": 2,
+    "sampling_interval_seconds": 30,
+    "prediction_horizon_seconds": 60,
+    "label_definition": "DEGRADED if either CartService operation exceeds its threshold in both future observations. Only observations after the input window are used.",
+    "forecast_status_definitions": {
+      "DEGRADATION_NOT_YET_VISIBLE_IN_INPUT": "Future degradation with no latency threshold breach anywhere in the input window.",
+      "PRIOR_ISOLATED_BREACH_IN_INPUT": "Future degradation with an earlier input breach, but no breach at the input endpoint.",
+      "DEGRADATION_VISIBLE_AT_INPUT_ENDPOINT": "Future degradation with a threshold breach already visible at the end of the input window.",
+      "INTERVENTION_IN_PREDICTION_HORIZON": "Future target contaminated by an intervention.",
+      "NO_SUSTAINED_FUTURE_DEGRADATION": "Neither operation exceeds its threshold in both future observations."
+    },
+    "semantics": "Predicts sustained performance degradation during the next 60 seconds. A clean latency input does not necessarily mean no fault injection was already active."
+  },
+  "performance_target_label_counts": {
+    "NOT_DEGRADED": 49
+  },
+  "performance_forecast_status_counts": {
+    "NO_SUSTAINED_FUTURE_DEGRADATION": 49
+  }
+}
