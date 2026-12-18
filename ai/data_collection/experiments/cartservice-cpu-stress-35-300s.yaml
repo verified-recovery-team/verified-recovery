@@ -1,0 +1,19 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: StressChaos
+metadata:
+  name: cartservice-cpu-stress-35-300s
+  namespace: chaos-mesh
+spec:
+  mode: one
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app: cartservice
+  containerNames:
+    - server
+  duration: "300s"
+  stressors:
+    cpu:
+      workers: 1
+      load: 35
