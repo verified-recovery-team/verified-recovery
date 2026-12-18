@@ -364,6 +364,60 @@ This experiment demonstrates Kubernetes workload replacement after a controlled 
 
 It does not demonstrate that the Verified Recovery orchestrator detected the failure or initiated the replacement. The failure was injected by Chaos Mesh, and the replacement was performed by Kubernetes' Deployment controller.
 
+### 9.5 Network-delay experiment
+
+A controlled network-delay experiment evaluated application behavior under communication degradation between CartService and Frontend.
+
+**Experiment configuration**
+
+| Parameter | Value |
+|---|---|
+| Experiment ID | `sf-cartservice-network-delay-100ms-20261218T194420Z` |
+| Fault type | Network delay |
+| Direction | CartService to Frontend |
+| Added delay | 100 ms |
+| Jitter | 10 ms |
+| Injection duration | 180 seconds |
+| Collection duration | Approximately 15 minutes |
+| Healthy baseline | Approximately 6 minutes |
+
+The experiment runner was `ai/data_collection/experiments/run_frontend_cartservice_network_delay.sh`. The runtime NetworkChaos configuration selected CartService as the source and Frontend as the target. Chaos Mesh confirmed successful injection into both selected pods.
+
+**Application-level observations**
+
+A probe issued a cart request every five seconds and recorded 181 HTTP samples.
+
+| Metric | Healthy baseline | During injection | After recovery |
+|---|---:|---:|---:|
+| Samples | 80 | 36 | 65 |
+| Median latency | 31.45 ms | 132.60 ms | 30.78 ms |
+| P90 latency | 39.42 ms | 140.89 ms | 36.71 ms |
+| P95 latency | 51.86 ms | 167.40 ms | 37.47 ms |
+
+Median latency increased by approximately 101 ms during injection, reaching 4.22 times its baseline value. After the fault was removed, median latency returned to approximately its baseline level.
+
+All 181 requests returned HTTP 200. No non-200 responses or transport errors were recorded. Kubernetes readiness and endpoint availability remained healthy.
+
+**Injection and recovery verification**
+
+The experiment events and Chaos Mesh status snapshots confirmed that:
+
+1. The network delay was successfully injected into both selected pods.
+2. The configured 180-second duration elapsed.
+3. The NetworkChaos resource was deleted, and Chaos Mesh reported both pods recovered.
+4. Frontend and CartService deployments were verified ready, with available endpoints.
+5. Five consecutive HTTP 200 responses were obtained during the application recovery check.
+
+The Prometheus collector recorded 31 telemetry observations. Both kube-state-metrics and cAdvisor remained available throughout collection.
+
+**Interpretation**
+
+The experiment demonstrates that an application can remain available and return successful HTTP responses while experiencing substantial latency degradation. Kubernetes readiness and HTTP status alone did not reveal the performance problem; application-level latency measurements were necessary to detect it.
+
+This provides evidence for including latency-related signals in the Verified Recovery detection stage, alongside workload health and availability metrics.
+
+Recovery followed expiration and removal of the Chaos Mesh fault. This experiment does not demonstrate recovery initiated by the Verified Recovery orchestrator.
+
 ## 10. Workload Generation and Normal-Operation Baseline
 
 ### 10.1 Workload generator

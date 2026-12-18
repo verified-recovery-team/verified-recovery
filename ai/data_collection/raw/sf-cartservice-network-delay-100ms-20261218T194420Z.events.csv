@@ -1,0 +1,12 @@
+timestamp_utc,event,details
+2026-12-18T19:44:24Z,experiment_started,network_delay_100ms_jitter_10ms_180s
+2026-12-18T19:44:24Z,application_probe_started,GET_cart_every_5_seconds
+2026-12-18T19:51:00Z,fault_injection_requested,network_delay_100ms_180s
+2026-12-18T19:51:02Z,fault_injection_confirmed,cartservice_to_frontend
+2026-12-18T19:54:03Z,recovery_requested,network_delay_duration_elapsed
+2026-12-18T19:54:03Z,networkchaos_resource_deleted,automatic_duration_recovery
+2026-12-18T19:54:05Z,workload_availability_verified,frontend_and_cartservice_ready_with_endpoints
+2026-12-18T19:54:05Z,application_recovery_check_started,GET_cart_five_consecutive_HTTP_200
+2026-12-18T19:54:09Z,application_recovery_verified,five_consecutive_HTTP_200_responses
+2026-12-18T19:59:24Z,application_probe_completed,181_http_samples
+2026-12-18T19:59:24Z,experiment_completed,network_delay_100ms_180s_completed

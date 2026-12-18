@@ -1,0 +1,68 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"chaos-mesh.org/v1alpha1","kind":"NetworkChaos","metadata":{"annotations":{},"name":"cartservice-frontend-network-delay-runner","namespace":"chaos-mesh"},"spec":{"action":"delay","delay":{"jitter":"10ms","latency":"100ms"},"direction":"to","duration":"180s","mode":"one","selector":{"labelSelectors":{"app":"cartservice"},"namespaces":["default"]},"target":{"mode":"one","selector":{"labelSelectors":{"app":"frontend"},"namespaces":["default"]}}}}
+  creationTimestamp: "2026-12-18T19:51:01Z"
+  finalizers:
+  - chaos-mesh/records
+  generation: 7
+  name: cartservice-frontend-network-delay-runner
+  namespace: chaos-mesh
+  resourceVersion: "403129"
+  uid: 3b84ed6d-c37e-4a76-bebf-786b62192886
+spec:
+  action: delay
+  delay:
+    correlation: "0"
+    jitter: 10ms
+    latency: 100ms
+  direction: to
+  duration: 180s
+  mode: one
+  selector:
+    labelSelectors:
+      app: cartservice
+    namespaces:
+    - default
+  target:
+    mode: one
+    selector:
+      labelSelectors:
+        app: frontend
+      namespaces:
+      - default
+status:
+  conditions:
+  - status: "True"
+    type: AllInjected
+  - status: "False"
+    type: AllRecovered
+  - status: "False"
+    type: Paused
+  - status: "True"
+    type: Selected
+  experiment:
+    containerRecords:
+    - events:
+      - operation: Apply
+        timestamp: "2026-12-18T19:51:01Z"
+        type: Succeeded
+      id: default/cartservice-696756cf85-khsd7
+      injectedCount: 1
+      phase: Injected
+      recoveredCount: 0
+      selectorKey: .
+    - events:
+      - operation: Apply
+        timestamp: "2026-12-18T19:51:01Z"
+        type: Succeeded
+      id: default/frontend-884b5f8dd-fmh9t
+      injectedCount: 1
+      phase: Injected
+      recoveredCount: 0
+      selectorKey: .Target
+    desiredPhase: Run
+  instances:
+    default/cartservice-696756cf85-khsd7: 4

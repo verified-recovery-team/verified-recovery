@@ -1,0 +1,25 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: cartservice-frontend-network-delay-runner
+  namespace: chaos-mesh
+spec:
+  action: delay
+  mode: one
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app: cartservice
+  target:
+    mode: one
+    selector:
+      namespaces:
+        - default
+      labelSelectors:
+        app: frontend
+  direction: to
+  delay:
+    latency: "100ms"
+    jitter: "10ms"
+  duration: "180s"
