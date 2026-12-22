@@ -1,0 +1,154 @@
+
+=== CPU raw ===
+Series: 32
+Samples: 672
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod010181dd_b6a7_488f_aa12_63dc9c74ff95.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-grafana-5665c95dff-knjwf", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '232.528978']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod0fff3646_2e5f_4d68_bba9_c687d4770222.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "prometheus-kps-kube-prometheus-stack-prometheus-0", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '209.099745']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod2286c0b4_8f76_4f48_a0ee_3f838c37387e.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "kube-system", "node": "minikube", "pod": "storage-provisioner", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '21.068503']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod36773fff_19d4_40cd_ae85_c3c0dd2a2172.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-kube-state-metrics-97dbbcbb9-29fc7", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '13.387971']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod3f0c1ce2_51c4_4336_ad3e_c2b02161dead.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "chaos-mesh", "node": "minikube", "pod": "chaos-daemon-8jhwr", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '0.975834']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod56433062_cbc3_4220_92aa_ab8c41f4e446.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-kube-prometheus-stack-operator-94dc957c7-nqh6w", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '47.49833']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod5b7a7b15_012e_4c00_bb63_a633f09fd5fc.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-prometheus-node-exporter-f7clt", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '31.139271']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod7cfb07d1_ecaf_48d0_9db9_a600a622714a.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "kube-system", "node": "minikube", "pod": "kube-proxy-lbdpr", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '6.788762']]
+
+=== CPU filtered ===
+Series: 0
+Samples: 0
+
+=== CPU default namespace ===
+Series: 12
+Samples: 252
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod1874353b_fb11_4d27_badb_742572254e22.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "recommendationservice-5cbb9798f9-7ngfx", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '178.685204']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod29ed212a_9e35_436f_bba7_470a26a9f592.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "productcatalogservice-5fd4d98d65-hb7nd", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '94.330016']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod3e7989db_c462_4fc8_878c_f40771530e1c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "currencyservice-8689cf897f-btjz5", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '158.874181']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod63afa7fd_3c13_4733_a01f_f73ceabf262c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "checkoutservice-75f468ff5-hhvlk", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '14.387591']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod7c51c2ea_11e5_432d_a676_386c0d225577.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "emailservice-5cfcfd5749-7tgw4", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '66.237345']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod8eb9aeef_ccff_4828_a1a8_a8834ca0c391.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "redis-cart-6899b65948-5ldln", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '38.227001']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod9c95050a_0cda_466d_a3d2_46673c1e857e.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "frontend-884b5f8dd-fmh9t", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '195.52932']]
+Labels: {"__name__": "container_cpu_usage_seconds_total", "cpu": "total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-poda5fc4e57_885d_426a_aba1_05f4f58166f3.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "loadgenerator-5cd5dd44b9-jb7xz", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '72.082369']]
+
+=== CPU rate ===
+Series: 32
+Samples: 672
+Labels: {"namespace": "chaos-mesh", "pod": "chaos-controller-manager-d4f848697-4q9p5"}
+First sample: [[1797913698, '0.0007367987684817227']]
+Labels: {"namespace": "chaos-mesh", "pod": "chaos-controller-manager-d4f848697-gd6p6"}
+First sample: [[1797913698, '0.004401232320403297']]
+Labels: {"namespace": "chaos-mesh", "pod": "chaos-controller-manager-d4f848697-x665p"}
+First sample: [[1797913698, '0.0007904513440761108']]
+Labels: {"namespace": "chaos-mesh", "pod": "chaos-daemon-8jhwr"}
+First sample: [[1797913698, '0.000042244596909125315']]
+Labels: {"namespace": "chaos-mesh", "pod": "chaos-dashboard-65f74db54b-8jknr"}
+First sample: [[1797913698, '0.001989203919039801']]
+Labels: {"namespace": "chaos-mesh", "pod": "chaos-dns-server-f9d68946d-zhq62"}
+First sample: [[1797913698, '0.002760992428472104']]
+Labels: {"namespace": "default", "pod": "adservice-854578d668-wbnqr"}
+First sample: [[1797913698, '0.004021432962611088']]
+Labels: {"namespace": "default", "pod": "cartservice-696756cf85-w8hf9"}
+First sample: [[1797913698, '0.005378053956773411']]
+
+=== Memory raw ===
+Series: 32
+Samples: 672
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod010181dd_b6a7_488f_aa12_63dc9c74ff95.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-grafana-5665c95dff-knjwf", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '770248704']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod0fff3646_2e5f_4d68_bba9_c687d4770222.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "prometheus-kps-kube-prometheus-stack-prometheus-0", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '409874432']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod2286c0b4_8f76_4f48_a0ee_3f838c37387e.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "kube-system", "node": "minikube", "pod": "storage-provisioner", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '32309248']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod36773fff_19d4_40cd_ae85_c3c0dd2a2172.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-kube-state-metrics-97dbbcbb9-29fc7", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '62119936']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod3f0c1ce2_51c4_4336_ad3e_c2b02161dead.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "chaos-mesh", "node": "minikube", "pod": "chaos-daemon-8jhwr", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '50360320']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod56433062_cbc3_4220_92aa_ab8c41f4e446.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-kube-prometheus-stack-operator-94dc957c7-nqh6w", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '76619776']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod5b7a7b15_012e_4c00_bb63_a633f09fd5fc.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "kps-prometheus-node-exporter-f7clt", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '29970432']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod7cfb07d1_ecaf_48d0_9db9_a600a622714a.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "kube-system", "node": "minikube", "pod": "kube-proxy-lbdpr", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '55119872']]
+
+=== Memory filtered ===
+Series: 0
+Samples: 0
+
+=== Memory default namespace ===
+Series: 12
+Samples: 252
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod1874353b_fb11_4d27_badb_742572254e22.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "recommendationservice-5cbb9798f9-7ngfx", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '47017984']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod29ed212a_9e35_436f_bba7_470a26a9f592.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "productcatalogservice-5fd4d98d65-hb7nd", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '33542144']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod3e7989db_c462_4fc8_878c_f40771530e1c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "currencyservice-8689cf897f-btjz5", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '103215104']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod63afa7fd_3c13_4733_a01f_f73ceabf262c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "checkoutservice-75f468ff5-hhvlk", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '25202688']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod7c51c2ea_11e5_432d_a676_386c0d225577.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "emailservice-5cfcfd5749-7tgw4", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '43618304']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod8eb9aeef_ccff_4828_a1a8_a8834ca0c391.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "redis-cart-6899b65948-5ldln", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '24313856']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod9c95050a_0cda_466d_a3d2_46673c1e857e.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "frontend-884b5f8dd-fmh9t", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '33611776']]
+Labels: {"__name__": "container_memory_working_set_bytes", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-poda5fc4e57_885d_426a_aba1_05f4f58166f3.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "loadgenerator-5cd5dd44b9-jb7xz", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '62808064']]
+
+=== Throttling raw ===
+Series: 12
+Samples: 252
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod1874353b_fb11_4d27_badb_742572254e22.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "recommendationservice-5cbb9798f9-7ngfx", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '1459']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod29ed212a_9e35_436f_bba7_470a26a9f592.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "productcatalogservice-5fd4d98d65-hb7nd", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '18']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod3e7989db_c462_4fc8_878c_f40771530e1c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "currencyservice-8689cf897f-btjz5", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '1231']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod63afa7fd_3c13_4733_a01f_f73ceabf262c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "checkoutservice-75f468ff5-hhvlk", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '6']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod7c51c2ea_11e5_432d_a676_386c0d225577.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "emailservice-5cfcfd5749-7tgw4", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '150']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod8eb9aeef_ccff_4828_a1a8_a8834ca0c391.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "redis-cart-6899b65948-5ldln", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '14']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod9350680a_057d_49cd_aed0_59b9f2e231a0.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "opentelemetry-collector-775bbbdbf6-zc5fn", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '7']]
+Labels: {"__name__": "container_cpu_cfs_throttled_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod9c95050a_0cda_466d_a3d2_46673c1e857e.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "frontend-884b5f8dd-fmh9t", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '1192']]
+
+=== Throttling filtered ===
+Series: 0
+Samples: 0
+
+=== Total CPU periods ===
+Series: 12
+Samples: 252
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod1874353b_fb11_4d27_badb_742572254e22.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "recommendationservice-5cbb9798f9-7ngfx", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '55955']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod29ed212a_9e35_436f_bba7_470a26a9f592.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "productcatalogservice-5fd4d98d65-hb7nd", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '35387']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod3e7989db_c462_4fc8_878c_f40771530e1c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "currencyservice-8689cf897f-btjz5", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '38318']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod63afa7fd_3c13_4733_a01f_f73ceabf262c.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "checkoutservice-75f468ff5-hhvlk", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '8733']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod7c51c2ea_11e5_432d_a676_386c0d225577.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "emailservice-5cfcfd5749-7tgw4", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '51895']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod8eb9aeef_ccff_4828_a1a8_a8834ca0c391.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "redis-cart-6899b65948-5ldln", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '58457']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod9350680a_057d_49cd_aed0_59b9f2e231a0.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "monitoring", "node": "minikube", "pod": "opentelemetry-collector-775bbbdbf6-zc5fn", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '22539']]
+Labels: {"__name__": "container_cpu_cfs_periods_total", "endpoint": "https-metrics", "id": "/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod9c95050a_0cda_466d_a3d2_46673c1e857e.slice", "instance": "192.168.49.2:10250", "job": "kubelet", "metrics_path": "/metrics/cadvisor", "namespace": "default", "node": "minikube", "pod": "frontend-884b5f8dd-fmh9t", "service": "kps-kube-prometheus-stack-kubelet"}
+First sample: [[1797913698, '39245']]
+
+DIAGNOSTIC COMPLETE

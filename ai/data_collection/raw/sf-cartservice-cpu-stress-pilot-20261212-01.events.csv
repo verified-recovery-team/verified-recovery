@@ -1,6 +1,0 @@
-timestamp_utc,event,details
-2026-12-12T21:22:31Z,experiment_started,cpu_stress_pilot
-2026-12-12T21:29:02Z,fault_injection_requested,cpu_stress_20pct_120s
-2026-12-12T21:31:13Z,stress_duration_elapsed,cpu_stress_120s
-2026-12-12T21:31:13Z,stress_resource_deleted,cleanup_completed
-2026-12-12T21:34:31Z,experiment_completed,cpu_stress_pilot_completed

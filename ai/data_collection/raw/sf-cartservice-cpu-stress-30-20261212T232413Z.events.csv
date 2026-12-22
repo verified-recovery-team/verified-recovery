@@ -1,8 +1,0 @@
-timestamp_utc,event,details
-2026-12-12T23:24:13Z,experiment_started,cpu_stress_30pct
-2026-12-12T23:30:15Z,fault_injection_requested,cpu_stress_30pct_180s
-2026-12-12T23:30:16Z,stress_injection_confirmed,target_server
-2026-12-12T23:33:16Z,stress_duration_elapsed,cpu_stress_180s
-2026-12-12T23:33:16Z,stress_resource_deleted,automatic_recovery
-2026-12-12T23:33:16Z,service_recovery_verified,one_ready_replica_and_endpoint
-2026-12-12T23:39:14Z,experiment_completed,cpu_stress_30pct_completed

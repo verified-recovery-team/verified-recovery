@@ -1,21 +1,18 @@
-.venv
-
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 .venv/
+venv/
+
+# Environment variables and secrets
 .env
-data/
+.env.*
+!.env.example
+
+# Local runtime data
+/data/
 *.db
 
-.pytest_cache/
-
-# VR-PIE intermediate dataset outputs
-ai/data_collection/processed/
-ai/data_collection/processed_v2/
-ai/data_collection/processed_v3/
-ai/data_collection/processed_v4/
-ai/data_collection/processed_v4_application/
-ai/data_collection/processed_v5/
-ai/data_collection/processed_v6/
-ai/data_collection/processed_v7/
-ai/data_collection/raw/*.collector.log
+# Downloaded datasets, experimental data, and generated AI artifacts
+/ai/data/
