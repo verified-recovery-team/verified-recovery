@@ -45,6 +45,7 @@ def make_gru_only_model(adjacency, args) -> GRUOnly:
         num_nodes=int(shape[0]),
         input_channels=10,
         hidden_channels=args.hidden_channels,
+        classifier_width=getattr(args, "classifier_width", None),
         num_classes=5,
         dropout=args.dropout,
         node_names=DEFAULT_NODE_ORDER,
@@ -69,13 +70,42 @@ def _annotate_run_config(payload: dict[str, Any]) -> None:
     # or consuming any random numbers from the training process.
     hidden = int(model.get("hidden_channels", 32))
     input_channels = int(model.get("input_channels_after_mask_concat", 10))
-    classifier_width = max(hidden // 2, 8)
+    requested_width = payload.get("arguments", {}).get("classifier_width")
+    classifier_width = (
+        max(hidden // 2, 8) if requested_width is None else int(requested_width)
+    )
+    model["classifier_width"] = classifier_width
+
+    # PyTorch one-layer, unidirectional GRU parameter count, including both
+    # input/recurrent biases, plus temporal attention and the 2-layer node head.
     gru_parameters = 3 * hidden * input_channels + 3 * hidden * hidden + 6 * hidden
     attention_parameters = hidden  # Linear(hidden, 1, bias=False)
     classifier_parameters = hidden * classifier_width + 2 * classifier_width + 1
-    model["trainable_parameter_count"] = (
-        gru_parameters + attention_parameters + classifier_parameters
-    )
+    actual_parameters = gru_parameters + attention_parameters + classifier_parameters
+    model["trainable_parameter_count"] = actual_parameters
+
+    if requested_width is not None:
+        target_parameters = 11265  # GRU-GNN: H=32, 2 directed graph layers.
+        difference = actual_parameters - target_parameters
+        model["parameter_matching"] = {
+            "status": "parameter_count_matched",
+            "target_model": "GRUGNN hidden_channels=32 graph_layers=2",
+            "target_trainable_parameters": target_parameters,
+            "actual_trainable_parameters": actual_parameters,
+            "difference_parameters": difference,
+            "absolute_difference_percent": (abs(difference) / target_parameters) * 100.0,
+            "note": (
+                "Total trainable parameter counts are matched closely. The "
+                "parameter allocation differs: GRU-only uses a wider temporal "
+                "GRU instead of graph message-passing layers."
+            ),
+        }
+    else:
+        model["parameter_matching"] = {
+            "status": "not_requested",
+            "target_trainable_parameters": 11265,
+            "actual_trainable_parameters": actual_parameters,
+        }
 
 
 def run_ablation(args: argparse.Namespace):
@@ -108,6 +138,13 @@ def build_parser() -> argparse.ArgumentParser:
         "grouped nested repetition-CV protocol used by train_gru_gnn.py."
     )
     parser.set_defaults(output_dir="ai/data/experiments/gru_only")
+    parser.add_argument(
+        "--classifier-width", type=int, default=None,
+        help=(
+            "Optional node-classifier hidden width. Leave unset for the "
+            "standard GRU-only baseline; set explicitly for parameter matching."
+        ),
+    )
 
     graph_action = next(
         (action for action in parser._actions if action.dest == "graph_layers"),
@@ -134,6 +171,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--weight-decay cannot be negative")
     if args.hidden_channels <= 0:
         parser.error("--hidden-channels must be positive")
+    if args.classifier_width is not None and args.classifier_width <= 0:
+        parser.error("--classifier-width must be positive when provided")
     if not 0.0 <= args.dropout < 1.0:
         parser.error("--dropout must be in [0, 1)")
     if args.threads <= 0:

@@ -21,6 +21,10 @@ class GRUOnlyRunnerTests(unittest.TestCase):
         self.assertEqual(args.output_dir, "ai/data/experiments/gru_only")
         self.assertTrue(args.dry_run)
         self.assertFalse(any(a.dest == "graph_layers" for a in parser._actions))
+        self.assertIsNone(args.classifier_width)
+        matched = parser.parse_args(["--hidden-channels", "53", "--classifier-width", "16"])
+        self.assertEqual(matched.hidden_channels, 53)
+        self.assertEqual(matched.classifier_width, 16)
 
     def test_factory_ignores_adjacency_edges(self) -> None:
         adjacency_a = np.zeros((11, 11), dtype=np.float32)
@@ -34,9 +38,22 @@ class GRUOnlyRunnerTests(unittest.TestCase):
         model_b = ablation.make_gru_only_model(adjacency_b, args)
 
         self.assertIsInstance(model_a, GRUOnly)
+        self.assertEqual(
+            sum(parameter.numel() for parameter in model_a.parameters()), 4801
+        )
         self.assertEqual(set(model_a.state_dict()), set(model_b.state_dict()))
         for key, value in model_a.state_dict().items():
             torch.testing.assert_close(value, model_b.state_dict()[key])
+
+    def test_factory_builds_parameter_matched_architecture(self) -> None:
+        args = SimpleNamespace(hidden_channels=53, classifier_width=16, dropout=0.2)
+        adjacency = np.zeros((11, 11), dtype=np.float32)
+        adjacency[0, 1] = 1.0
+        model = ablation.make_gru_only_model(adjacency, args)
+        actual = sum(parameter.numel() for parameter in model.parameters())
+        self.assertEqual(actual, 11269)
+        self.assertEqual(model.hidden_channels, 53)
+        self.assertEqual(model.classifier_width, 16)
 
     def test_factory_rejects_wrong_node_count(self) -> None:
         args = SimpleNamespace(hidden_channels=32, dropout=0.2)
@@ -93,16 +110,23 @@ class GRUOnlyRunnerTests(unittest.TestCase):
         def fake_run(args):
             model = shared_runner.make_model(
                 np.zeros((11, 11), dtype=np.float32),
-                SimpleNamespace(hidden_channels=32, dropout=0.2),
+                SimpleNamespace(hidden_channels=53, classifier_width=16, dropout=0.2),
             )
-            payload = {"model": {"class": "GRUGNN", "graph_layers": 2}}
+            payload = {
+                "arguments": {"classifier_width": 16},
+                "model": {
+                    "class": "GRUGNN", "graph_layers": 2,
+                    "hidden_channels": 53,
+                    "input_channels_after_mask_concat": 10,
+                },
+            }
             shared_runner.write_json(Path("run_config.json"), payload)
             return model
 
         shared_runner.run = fake_run
         shared_runner.write_json = fake_writer
         try:
-            result = ablation.run_ablation(SimpleNamespace())
+            result = ablation.run_ablation(SimpleNamespace(classifier_width=16))
             self.assertIsInstance(result, GRUOnly)
             self.assertEqual(len(writes), 1)
             self.assertEqual(writes[0][0], "run_config.json")
@@ -111,7 +135,13 @@ class GRUOnlyRunnerTests(unittest.TestCase):
             self.assertEqual(model_config["graph_layers"], 0)
             self.assertFalse(model_config["graph_message_passing"])
             self.assertFalse(model_config["adjacency_used"])
-            self.assertEqual(model_config["trainable_parameter_count"], 4801)
+            self.assertEqual(model_config["classifier_width"], 16)
+            self.assertEqual(model_config["trainable_parameter_count"], 11269)
+            self.assertEqual(
+                model_config["parameter_matching"]["target_trainable_parameters"],
+                11265,
+            )
+            self.assertEqual(model_config["parameter_matching"]["difference_parameters"], 4)
         finally:
             shared_runner.run = original_run
             shared_runner.make_model = original_factory

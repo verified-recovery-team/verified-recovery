@@ -111,9 +111,35 @@ class GRUOnlyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.model(x, mask)
 
+    def test_parameter_matched_configuration_has_near_equal_parameter_budget(self) -> None:
+        # GRU-GNN (hidden=32, 2 graph layers) has 11,265 trainable parameters.
+        # The graph-free temporal model uses hidden=53 and classifier_width=16.
+        model = GRUOnly(
+            num_nodes=11, input_channels=10, hidden_channels=53,
+            classifier_width=16, num_classes=5, dropout=0.2,
+        )
+        actual = sum(parameter.numel() for parameter in model.parameters())
+        self.assertEqual(actual, 11269)
+        self.assertLessEqual(abs(actual - 11265) / 11265, 0.001)
+        self.assertEqual(model.hidden_channels, 53)
+        self.assertEqual(model.classifier_width, 16)
+
+    def test_custom_classifier_width_forward_and_gradients(self) -> None:
+        model = GRUOnly(hidden_channels=53, classifier_width=16)
+        x, mask = self.make_batch(batch_size=2)
+        model.eval()
+        with torch.no_grad():
+            logits = model(x, mask)
+        self.assertEqual(tuple(logits.shape), (2, 5))
+        self.assertTrue(torch.isfinite(logits).all().item())
+
     def test_invalid_model_configuration_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             GRUOnly(num_nodes=0)
+        with self.assertRaises(ValueError):
+            GRUOnly(classifier_width=0)
+        with self.assertRaises(ValueError):
+            GRUOnly(classifier_width=True)
         with self.assertRaises(ValueError):
             GRUOnly(input_channels=9)
         with self.assertRaises(ValueError):

@@ -50,6 +50,10 @@ class GRUOnly(nn.Module):
         observation mask. Must be even; use 10 for the current dataset.
     hidden_channels:
         GRU and node-embedding width. Default: 32.
+    classifier_width:
+        Hidden width of the shared node-scoring MLP. Defaults to
+        ``max(hidden_channels // 2, 8)``. Set explicitly for parameter-budget
+        matching experiments.
     num_classes:
         Number of candidate root-cause services. Default: 5.
     dropout:
@@ -70,6 +74,7 @@ class GRUOnly(nn.Module):
         dropout: float = 0.2,
         node_names: Sequence[str] = DEFAULT_NODE_ORDER,
         class_node_names: Sequence[str] = DEFAULT_ROOT_CAUSE_ORDER,
+        classifier_width: int | None = None,
     ) -> None:
         super().__init__()
 
@@ -84,6 +89,10 @@ class GRUOnly(nn.Module):
             )
         if not isinstance(hidden_channels, int) or isinstance(hidden_channels, bool) or hidden_channels <= 0:
             raise ValueError("hidden_channels must be a positive integer.")
+        if (classifier_width is not None and
+                (not isinstance(classifier_width, int) or isinstance(classifier_width, bool)
+                 or classifier_width <= 0)):
+            raise ValueError("classifier_width must be None or a positive integer.")
         if not isinstance(num_classes, int) or isinstance(num_classes, bool) or num_classes <= 0:
             raise ValueError("num_classes must be a positive integer.")
         if not isinstance(dropout, (int, float)) or isinstance(dropout, bool):
@@ -120,6 +129,10 @@ class GRUOnly(nn.Module):
         self.input_channels = input_channels
         self.telemetry_channels = input_channels // 2
         self.hidden_channels = hidden_channels
+        self.classifier_width = (
+            max(hidden_channels // 2, 8)
+            if classifier_width is None else classifier_width
+        )
         self.num_classes = num_classes
         self.node_names = resolved_node_names
         self.class_node_names = resolved_class_names
@@ -145,12 +158,11 @@ class GRUOnly(nn.Module):
         self.temporal_attention = nn.Linear(hidden_channels, 1, bias=False)
         self.temporal_dropout = nn.Dropout(float(dropout))
 
-        classifier_width = max(hidden_channels // 2, 8)
         self.node_classifier = nn.Sequential(
-            nn.Linear(hidden_channels, classifier_width),
+            nn.Linear(hidden_channels, self.classifier_width),
             nn.GELU(),
             nn.Dropout(float(dropout)),
-            nn.Linear(classifier_width, 1),
+            nn.Linear(self.classifier_width, 1),
         )
 
     def forward(self, x: Tensor, observation_mask: Tensor) -> Tensor:
