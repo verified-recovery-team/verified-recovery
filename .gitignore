@@ -16,3 +16,7 @@ venv/
 
 # Downloaded datasets, experimental data, and generated AI artifacts
 /ai/data/
+
+# Temporary backup files
+*.bak
+*.bak-*
