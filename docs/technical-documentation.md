@@ -381,7 +381,7 @@ A controlled network-delay experiment evaluated application behavior under commu
 | Collection duration | Approximately 15 minutes |
 | Healthy baseline | Approximately 6 minutes |
 
-The experiment runner was `ai/data_collection/experiments/run_frontend_cartservice_network_delay.sh`. The runtime NetworkChaos configuration selected CartService as the source and Frontend as the target. Chaos Mesh confirmed successful injection into both selected pods.
+The experiment was executed using a local runner that was not retained in the repository. The runtime NetworkChaos configuration selected CartService as the source and Frontend as the target. Chaos Mesh confirmed successful injection into both selected pods.
 
 **Application-level observations**
 
