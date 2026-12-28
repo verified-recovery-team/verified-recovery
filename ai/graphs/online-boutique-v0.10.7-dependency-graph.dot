@@ -1,0 +1,30 @@
+digraph OnlineBoutique {
+  rankdir=LR;
+  node [shape=box];
+  "adservice" [shape=box];
+  "cartservice" [shape=box];
+  "checkoutservice" [shape=box];
+  "currencyservice" [shape=box];
+  "emailservice" [shape=box];
+  "frontend" [shape=box];
+  "paymentservice" [shape=box];
+  "productcatalogservice" [shape=box];
+  "recommendationservice" [shape=box];
+  "shippingservice" [shape=box];
+  "redis-cart" [shape=cylinder];
+  "frontend" -> "adservice" [label="unpaired (0/259)", style=dotted];
+  "frontend" -> "cartservice" [label="unpaired (0/394)", style=dotted];
+  "frontend" -> "checkoutservice" [label="confirmed (16/16)", style=solid];
+  "frontend" -> "currencyservice" [label="unpaired (0/1314)", style=dotted];
+  "frontend" -> "productcatalogservice" [label="partially_observed (2047/2065)", style=dashed];
+  "frontend" -> "recommendationservice" [label="partially_observed (309/316)", style=dashed];
+  "frontend" -> "shippingservice" [label="unpaired (0/91)", style=dotted];
+  "checkoutservice" -> "cartservice" [label="unpaired (0/32)", style=dotted];
+  "checkoutservice" -> "currencyservice" [label="unpaired (0/49)", style=dotted];
+  "checkoutservice" -> "emailservice" [label="confirmed (16/16)", style=solid];
+  "checkoutservice" -> "paymentservice" [label="unpaired (0/16)", style=dotted];
+  "checkoutservice" -> "productcatalogservice" [label="confirmed (33/33)", style=solid];
+  "checkoutservice" -> "shippingservice" [label="unpaired (0/32)", style=dotted];
+  "recommendationservice" -> "productcatalogservice" [label="confirmed (309/309)", style=solid];
+  "cartservice" -> "redis-cart" [label="datastore", style=solid];
+}

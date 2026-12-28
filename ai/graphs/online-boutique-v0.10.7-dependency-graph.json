@@ -1,0 +1,302 @@
+{
+  "metadata": {
+    "application": "Google Online Boutique",
+    "application_version": "v0.10.7",
+    "generated_at": "2026-12-22T03:43:29+00:00",
+    "namespace": "default",
+    "source_pairing_file": "otel-step6-pairing-results-20261222-031955.json",
+    "node_count": 11,
+    "grpc_dependency_count": 14,
+    "datastore_dependency_count": 1,
+    "directed_edge_count": 15,
+    "trace_observation_summary": {
+      "unpaired": 8,
+      "confirmed": 4,
+      "partially_observed": 2,
+      "not_evaluated_by_grpc_tracing": 1
+    },
+    "loadgenerator_excluded": true
+  },
+  "nodes": [
+    {
+      "id": "adservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "cartservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "checkoutservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "currencyservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "emailservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "frontend",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "paymentservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "productcatalogservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "recommendationservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "shippingservice",
+      "type": "microservice",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    },
+    {
+      "id": "redis-cart",
+      "type": "datastore",
+      "namespace": "default",
+      "workload_kind": "Deployment",
+      "ready_replicas": 1,
+      "available_replicas": 1
+    }
+  ],
+  "edges": [
+    {
+      "source": "frontend",
+      "target": "adservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 259,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 259,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 259,
+      "target_server_spans_captured": 0
+    },
+    {
+      "source": "frontend",
+      "target": "cartservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 394,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 394,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 394,
+      "target_server_spans_captured": 0
+    },
+    {
+      "source": "frontend",
+      "target": "checkoutservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "confirmed",
+      "client_spans": 16,
+      "exact_pairs": 16,
+      "unpaired_client_spans": 0,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 0,
+      "target_server_spans_captured": 52
+    },
+    {
+      "source": "frontend",
+      "target": "currencyservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 1314,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 1314,
+      "same_trace_but_unlinked": 1301,
+      "no_target_server_in_trace": 13,
+      "target_server_spans_captured": 1386
+    },
+    {
+      "source": "frontend",
+      "target": "productcatalogservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "partially_observed",
+      "client_spans": 2065,
+      "exact_pairs": 2047,
+      "unpaired_client_spans": 18,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 18,
+      "target_server_spans_captured": 2458
+    },
+    {
+      "source": "frontend",
+      "target": "recommendationservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "partially_observed",
+      "client_spans": 316,
+      "exact_pairs": 309,
+      "unpaired_client_spans": 7,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 7,
+      "target_server_spans_captured": 380
+    },
+    {
+      "source": "frontend",
+      "target": "shippingservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 91,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 91,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 91,
+      "target_server_spans_captured": 0
+    },
+    {
+      "source": "checkoutservice",
+      "target": "cartservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 32,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 32,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 32,
+      "target_server_spans_captured": 0
+    },
+    {
+      "source": "checkoutservice",
+      "target": "currencyservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 49,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 49,
+      "same_trace_but_unlinked": 49,
+      "no_target_server_in_trace": 0,
+      "target_server_spans_captured": 1386
+    },
+    {
+      "source": "checkoutservice",
+      "target": "emailservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "confirmed",
+      "client_spans": 16,
+      "exact_pairs": 16,
+      "unpaired_client_spans": 0,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 0,
+      "target_server_spans_captured": 88
+    },
+    {
+      "source": "checkoutservice",
+      "target": "paymentservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 16,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 16,
+      "same_trace_but_unlinked": 16,
+      "no_target_server_in_trace": 0,
+      "target_server_spans_captured": 51
+    },
+    {
+      "source": "checkoutservice",
+      "target": "productcatalogservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "confirmed",
+      "client_spans": 33,
+      "exact_pairs": 33,
+      "unpaired_client_spans": 0,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 0,
+      "target_server_spans_captured": 2458
+    },
+    {
+      "source": "checkoutservice",
+      "target": "shippingservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "unpaired",
+      "client_spans": 32,
+      "exact_pairs": 0,
+      "unpaired_client_spans": 32,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 32,
+      "target_server_spans_captured": 0
+    },
+    {
+      "source": "recommendationservice",
+      "target": "productcatalogservice",
+      "type": "grpc",
+      "architecture_defined": true,
+      "observation_status": "confirmed",
+      "client_spans": 309,
+      "exact_pairs": 309,
+      "unpaired_client_spans": 0,
+      "same_trace_but_unlinked": 0,
+      "no_target_server_in_trace": 0,
+      "target_server_spans_captured": 2458
+    },
+    {
+      "source": "cartservice",
+      "target": "redis-cart",
+      "type": "datastore",
+      "architecture_defined": true,
+      "observation_status": "not_evaluated_by_grpc_tracing",
+      "evidence": "Online Boutique stores shopping-cart data in Redis."
+    }
+  ]
+}

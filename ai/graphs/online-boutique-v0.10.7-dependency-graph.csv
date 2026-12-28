@@ -1,0 +1,16 @@
+source,target,type,architecture_defined,observation_status,client_spans,exact_pairs,unpaired_client_spans,same_trace_but_unlinked,no_target_server_in_trace,target_server_spans_captured
+frontend,adservice,grpc,True,unpaired,259,0,259,0,259,0
+frontend,cartservice,grpc,True,unpaired,394,0,394,0,394,0
+frontend,checkoutservice,grpc,True,confirmed,16,16,0,0,0,52
+frontend,currencyservice,grpc,True,unpaired,1314,0,1314,1301,13,1386
+frontend,productcatalogservice,grpc,True,partially_observed,2065,2047,18,0,18,2458
+frontend,recommendationservice,grpc,True,partially_observed,316,309,7,0,7,380
+frontend,shippingservice,grpc,True,unpaired,91,0,91,0,91,0
+checkoutservice,cartservice,grpc,True,unpaired,32,0,32,0,32,0
+checkoutservice,currencyservice,grpc,True,unpaired,49,0,49,49,0,1386
+checkoutservice,emailservice,grpc,True,confirmed,16,16,0,0,0,88
+checkoutservice,paymentservice,grpc,True,unpaired,16,0,16,16,0,51
+checkoutservice,productcatalogservice,grpc,True,confirmed,33,33,0,0,0,2458
+checkoutservice,shippingservice,grpc,True,unpaired,32,0,32,0,32,0
+recommendationservice,productcatalogservice,grpc,True,confirmed,309,309,0,0,0,2458
+cartservice,redis-cart,datastore,True,not_evaluated_by_grpc_tracing,,,,,,

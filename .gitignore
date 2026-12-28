@@ -1,10 +1,22 @@
-.venv
-
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 .venv/
+venv/
+
+# Environment variables and secrets
 .env
-data/
+.env.*
+!.env.example
+
+# Local runtime data
+/data/
 *.db
 
-.pytest_cache/
+# Downloaded datasets, experimental data, and generated AI artifacts
+/ai/data/
+
+# Temporary backup files
+*.bak
+*.bak-*
